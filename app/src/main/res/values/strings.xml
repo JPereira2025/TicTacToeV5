@@ -1,3 +1,38 @@
 <resources>
-    <string name="app_name">TicTacToe</string>
+    <!-- App -->
+    <string name="app_name">Tic Tac Toe</string>
+
+    <!-- Jugadores -->
+    <string name="player_x">Jugador X</string>
+    <string name="player_o">Jugador O</string>
+
+    <!-- Estado del juego -->
+    <string name="turn_player">Turno de %1$s</string>
+    <string name="draw">¡Empate!</string>
+    <string name="winner">¡%1$s gana!</string>
+
+    <!-- Puntajes -->
+    <string name="score_default">0</string>
+    <string name="score_label">Puntos</string>
+
+    <!-- Botones -->
+    <string name="set_names">Guardar nombres</string>
+    <string name="reset_game">Reiniciar juego</string>
+    <string name="turn_of">Turno de %1$s</string>
+    <string name="credits">Juego desarrollado por JPereira, EMartinez, EGuadamuz</string>
+
+    <string name="hint_player_x">Nombre Jugador X</string>
+    <string name="hint_player_o">Nombre Jugador O</string>
+    <string name="status_default">Turno de X</string>
+
+    <string name="cell_desc_0">Casilla 0</string>
+    <string name="cell_desc_1">Casilla 1</string>
+    <string name="cell_desc_2">Casilla 2</string>
+    <string name="cell_desc_3">Casilla 3</string>
+    <string name="cell_desc_4">Casilla 4</string>
+    <string name="cell_desc_5">Casilla 5</string>
+    <string name="cell_desc_6">Casilla 6</string>
+    <string name="cell_desc_7">Casilla 7</string>
+    <string name="cell_desc_8">Casilla 8</string>
+
 </resources>

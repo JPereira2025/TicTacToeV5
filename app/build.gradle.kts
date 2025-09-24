@@ -45,4 +45,7 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+
+    // 🎉 Librería de confeti
+    implementation("nl.dionsegijn:konfetti-xml:2.0.5")
 }

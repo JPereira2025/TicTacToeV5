@@ -1,102 +1,151 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="16dp">
+    android:fillViewport="true"
+    android:background="@android:color/white">
 
-    <!-- Nicknames y marcador -->
     <LinearLayout
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center"
-        android:layout_marginBottom="16dp">
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:gravity="center_horizontal">
 
+        <!-- Nombres de jugadores -->
         <EditText
             android:id="@+id/etPlayerX"
-            android:layout_width="120dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Jugador X"
-            android:inputType="textPersonName"/>
-
-        <TextView
-            android:id="@+id/tvScore"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="0 - 0"
-            android:textSize="24sp"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="16dp"/>
+            android:hint="@string/hint_player_x"
+            android:autofillHints="username"
+            android:inputType="textPersonName"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/hint_dark"
+            android:backgroundTint="@color/background_light"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp"
+            tools:ignore="VisualLintTextFieldSize" />
 
         <EditText
             android:id="@+id/etPlayerO"
-            android:layout_width="120dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Jugador O"
-            android:inputType="textPersonName"/>
+            android:hint="@string/hint_player_o"
+            android:textColor="@color/edit_text_foreground_dark"
+            android:textColorHint="@color/edit_text_hint_dark"
+            android:inputType="textPersonName"
+            android:autofillHints="username"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp"
+            android:background="@android:drawable/edit_text"
+            tools:ignore="VisualLintTextFieldSize" />
+
+        <!-- Botones principales -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/btnSetNames"
+                style="?android:attr/buttonBarButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/set_names" />
+
+            <Button
+                android:id="@+id/btnReset"
+                style="?android:attr/buttonBarButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/reset_game"
+                android:layout_marginStart="16dp" />
+        </LinearLayout>
+
+        <!-- Tablero 3x3 -->
+        <GridLayout
+            android:id="@+id/gridLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:rowCount="3"
+            android:columnCount="3"
+            android:layout_marginBottom="16dp">
+
+            <Button android:id="@+id/btn0" style="@style/BoardButton" android:contentDescription="@string/cell_desc_0" />
+            <Button android:id="@+id/btn1" style="@style/BoardButton" android:contentDescription="@string/cell_desc_1" />
+            <Button android:id="@+id/btn2" style="@style/BoardButton" android:contentDescription="@string/cell_desc_2" />
+            <Button android:id="@+id/btn3" style="@style/BoardButton" android:contentDescription="@string/cell_desc_3" />
+            <Button android:id="@+id/btn4" style="@style/BoardButton" android:contentDescription="@string/cell_desc_4" />
+            <Button android:id="@+id/btn5" style="@style/BoardButton" android:contentDescription="@string/cell_desc_5" />
+            <Button android:id="@+id/btn6" style="@style/BoardButton" android:contentDescription="@string/cell_desc_6" />
+            <Button android:id="@+id/btn7" style="@style/BoardButton" android:contentDescription="@string/cell_desc_7" />
+            <Button android:id="@+id/btn8" style="@style/BoardButton" android:contentDescription="@string/cell_desc_8" />
+        </GridLayout>
+
+        <!-- Estado del juego -->
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/status_default"
+            android:textSize="18sp"
+            android:textColor="@color/text_primary"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Marcadores -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <TextView
+                android:id="@+id/tvPlayerXName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/player_x"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp"
+                android:layout_marginEnd="8dp" />
+
+            <TextView
+                android:id="@+id/tvScoreX"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/score_default"
+                android:textColor="@color/x_color_dark"
+                android:textSize="16sp"/>
+
+            <TextView
+                android:id="@+id/tvPlayerOName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/player_o"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp"
+                android:layout_marginEnd="8dp" />
+
+            <TextView
+                android:id="@+id/tvScoreO"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/score_default"
+                android:textColor="@color/o_color_dark"
+                android:textSize="16sp"/>
+        </LinearLayout>
+
+        <!-- Créditos -->
+        <TextView
+            android:id="@+id/tvCredits"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/credits"
+            android:textColor="@color/text_primary"
+            android:textSize="12sp"
+            android:layout_marginTop="16dp"
+            android:gravity="center" />
     </LinearLayout>
-
-    <!-- Estado del juego -->
-    <TextView
-        android:id="@+id/tvStatus"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Turno de X"
-        android:textSize="20sp"
-        android:layout_marginBottom="16dp"/>
-
-    <!-- Spinner modo de juego -->
-    <Spinner
-        android:id="@+id/spinnerMode"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"/>
-
-    <!-- Spinner color de fondo -->
-    <Spinner
-        android:id="@+id/spinnerBackground"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"/>
-
-    <!-- Tablero 3x3 con bordes individuales -->
-    <GridLayout
-        android:id="@+id/gridLayout"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:rowCount="3"
-        android:columnCount="3"
-        android:layout_marginBottom="16dp">
-
-        <Button android:id="@+id/btn0" style="@style/BoardButton" />
-        <Button android:id="@+id/btn1" style="@style/BoardButton" />
-        <Button android:id="@+id/btn2" style="@style/BoardButton" />
-        <Button android:id="@+id/btn3" style="@style/BoardButton" />
-        <Button android:id="@+id/btn4" style="@style/BoardButton" />
-        <Button android:id="@+id/btn5" style="@style/BoardButton" />
-        <Button android:id="@+id/btn6" style="@style/BoardButton" />
-        <Button android:id="@+id/btn7" style="@style/BoardButton" />
-        <Button android:id="@+id/btn8" style="@style/BoardButton" />
-
-    </GridLayout>
-
-    <!-- Botón reiniciar -->
-    <Button
-        android:id="@+id/btnReset"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Reiniciar"/>
-
-    <!-- Integrantes del grupo -->
-    <TextView
-        android:id="@+id/tvCredits"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Integrantes: JPereira, EMartínez, EGuadamuz"
-        android:textSize="10sp"
-        android:textColor="#555555"
-        android:layout_gravity="end"
-        android:padding="4dp"/>
-</LinearLayout>
+</ScrollView>

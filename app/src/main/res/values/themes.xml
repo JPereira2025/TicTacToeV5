@@ -1,8 +1,9 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.TicTacToe" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <!-- Colores de texto para mejorar contraste -->
+        <item name="android:textColorPrimary">#222222</item> <!-- texto principal -->
+        <item name="android:textColorHint">#555555</item>   <!-- hint del EditText -->
     </style>
 
     <style name="Theme.TicTacToe" parent="Base.Theme.TicTacToe" />

@@ -1,8 +1,29 @@
 <resources>
+
+    <!-- Estilo general para botones del tablero -->
     <style name="BoardButton">
-        <item name="android:layout_width">100dp</item>
-        <item name="android:layout_height">100dp</item>
-        <item name="android:textSize">28sp</item>
+        <item name="android:layout_width">80dp</item>
+        <item name="android:layout_height">80dp</item>
+        <item name="android:textSize">32sp</item>
         <item name="android:background">@drawable/cell_border</item>
+        <item name="android:textColor">#000000</item>
+        <item name="android:layout_margin">4dp</item>
+        </style>
+
+    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:textColorPrimary">@color/edit_text_foreground_dark</item>
+        <item name="android:textColorHint">@color/edit_text_hint_dark</item>
     </style>
+
+    <!-- Estilo para EditText con buen contraste -->
+    <style name="EditTextDarkContrast">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">#111111</item>
+        <item name="android:textColorHint">#555555</item>
+        <item name="android:background">@android:drawable/edit_text</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:layout_marginBottom">16dp</item>
+    </style>
+
 </resources>

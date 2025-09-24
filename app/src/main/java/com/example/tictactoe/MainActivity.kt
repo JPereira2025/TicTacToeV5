@@ -1,167 +1,140 @@
 package com.example.tictactoe
 
-import android.graphics.Color
 import android.os.Bundle
-import android.widget.*
+import android.widget.Button
+import android.widget.EditText
+import android.widget.GridLayout
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import kotlin.random.Random
+import androidx.core.content.ContextCompat
 
+/**
+ * MainActivity - versión compatible con minSdk 21.
+ * - Usa ContextCompat.getColor(...) (no getColor) para evitar el error API 23.
+ * - Maneja nombres (desde EditText), puntuaciones, tablero 3x3 y reset.
+ * - Resalta la línea ganadora en verde del sistema.
+ */
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var buttons: Array<Button>
-    private lateinit var tvStatus: TextView
-    private lateinit var tvScore: TextView
+    // UI
     private lateinit var etPlayerX: EditText
     private lateinit var etPlayerO: EditText
-    private lateinit var spinnerBackground: Spinner
-    private lateinit var spinnerMode: Spinner
+    private lateinit var btnSetNames: Button
+    private lateinit var btnReset: Button
 
-    private var board = Array(9) { "" }
+    private lateinit var gridLayout: GridLayout
+    private lateinit var buttons: Array<Button>
+
+    private lateinit var tvStatus: TextView
+    private lateinit var tvPlayerXName: TextView
+    private lateinit var tvPlayerOName: TextView
+    private lateinit var tvScoreX: TextView
+    private lateinit var tvScoreO: TextView
+
+    // Juego
+    private var board = Array(9) { "" }         // "", "X" o "O"
     private var currentPlayer = "X"
     private var gameOver = false
 
+    // Puntuaciones
     private var scoreX = 0
     private var scoreO = 0
-    private var ties = 0
-    private var vsCPU = false
-
-    // Para resaltar línea ganadora
-    private var winLine: IntArray? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        tvStatus = findViewById(R.id.tvStatus)
-        tvScore = findViewById(R.id.tvScore)
+        // referencias UI
         etPlayerX = findViewById(R.id.etPlayerX)
         etPlayerO = findViewById(R.id.etPlayerO)
-        spinnerBackground = findViewById(R.id.spinnerBackground)
-        spinnerMode = findViewById(R.id.spinnerMode)
-        val gridLayout = findViewById<GridLayout>(R.id.gridLayout)
+        btnSetNames = findViewById(R.id.btnSetNames)
+        btnReset = findViewById(R.id.btnReset)
 
+        gridLayout = findViewById(R.id.gridLayout)
         buttons = Array(9) { i -> gridLayout.getChildAt(i) as Button }
 
-        // Spinner de fondos
-        val colors = arrayOf("Blanco", "Celeste", "Crema", "Gris Claro")
-        val colorMap = mapOf(
-            "Blanco" to Color.WHITE,
-            "Celeste" to Color.parseColor("#B3E5FC"),
-            "Crema" to Color.parseColor("#FFF9C4"),
-            "Gris Claro" to Color.LTGRAY
-        )
-        spinnerBackground.adapter =
-            ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, colors)
-        spinnerBackground.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(
-                parent: AdapterView<*>?, view: android.view.View?, position: Int, id: Long
-            ) {
-                gridLayout.setBackgroundColor(colorMap[colors[position]] ?: Color.WHITE)
-            }
+        tvStatus = findViewById(R.id.tvStatus)
+        tvPlayerXName = findViewById(R.id.tvPlayerXName)
+        tvPlayerOName = findViewById(R.id.tvPlayerOName)
+        tvScoreX = findViewById(R.id.tvScoreX)
+        tvScoreO = findViewById(R.id.tvScoreO)
 
-            override fun onNothingSelected(parent: AdapterView<*>?) {}
-        }
-
-        // Spinner modo de juego
-        val modes = arrayOf("Jugador vs Jugador", "Jugador vs CPU")
-        spinnerMode.adapter =
-            ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, modes)
-        spinnerMode.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(
-                parent: AdapterView<*>?, view: android.view.View?, position: Int, id: Long
-            ) {
-                vsCPU = position == 1
-                resetGame()
-            }
-
-            override fun onNothingSelected(parent: AdapterView<*>?) {}
-        }
-
+        // listeners
         buttons.forEachIndexed { index, button ->
-            button.setOnClickListener {
-                if (!gameOver && board[index].isEmpty()) {
-                    makeMove(index)
-                    if (vsCPU && !gameOver && currentPlayer == "O") {
-                        cpuMove()
-                    }
-                }
-            }
+            button.setOnClickListener { onCellClicked(index) }
         }
 
-        findViewById<Button>(R.id.btnReset).setOnClickListener {
-            resetGame()
+        btnReset.setOnClickListener { resetGameFull() }
+
+        btnSetNames.setOnClickListener {
+            applyPlayerNames()
         }
+
+        // inicializar UI
+        tvPlayerXName.text = getString(R.string.player_x)    // si tienes @string/player_x
+        tvPlayerOName.text = getString(R.string.player_o)    // si tienes @string/player_o
+        updateScoreViews()
+        updateStatusView()
     }
 
-    private fun makeMove(index: Int) {
+    // Cuando se pulsa una celda del tablero
+    private fun onCellClicked(index: Int) {
+        if (gameOver) return
+        if (board[index].isNotEmpty()) return
+
+        // marcar tablero y botón
         board[index] = currentPlayer
-        buttons[index].text = currentPlayer
-        buttons[index].setTextColor(if (currentPlayer == "X") Color.parseColor("#5D4037") else Color.parseColor("#1976D2"))
+        val btn = buttons[index]
+        btn.text = currentPlayer
 
-        val winnerLine = checkWinner(board, currentPlayer)
-        if (winnerLine != null) {
-            // Resaltar línea ganadora
-            winLine = winnerLine
-            winnerLine.forEach { i ->
-                buttons[i].setBackgroundColor(if (currentPlayer == "X") Color.parseColor("#FFCDD2") else Color.parseColor("#BBDEFB"))
-            }
+        // color de X y O usando ContextCompat para compatibilidad
+        val color = if (currentPlayer == "X")
+            ContextCompat.getColor(this, R.color.x_color)
+        else
+            ContextCompat.getColor(this, R.color.o_color)
+        btn.setTextColor(color)
 
-            val winnerName =
-                if (currentPlayer == "X") etPlayerX.text.toString().ifEmpty { "X" } else etPlayerO.text.toString().ifEmpty { "O" }
-            tvStatus.text = "¡Ganó $winnerName!"
-            tvStatus.setTextColor(Color.RED)
-            tvStatus.textSize = 28f
+        // comprobar ganador (devuelve línea ganadora o null)
+        val winLine = findWinningLine()
+        if (winLine != null) {
+            // resaltar línea ganadora (usar color del sistema para asegurar que exista)
+            val green = ContextCompat.getColor(this, android.R.color.holo_green_dark)
+            for (i in winLine) buttons[i].setTextColor(green)
+
+            // actualizar estado y puntuaciones
+            gameOver = true
             if (currentPlayer == "X") scoreX++ else scoreO++
-            updateScore()
+            updateScoreViews()
+
+// Usando el placeholder del string
+            tvStatus.text = getString(R.string.winner, currentPlayer)
+            return
+        }
+
+        // empate
+        if (board.all { it.isNotEmpty() }) {
             gameOver = true
-        } else if (board.all { it.isNotEmpty() }) {
-            tvStatus.text = "¡Empate!"
-            tvStatus.setTextColor(Color.GRAY)
-            tvStatus.textSize = 24f
-            ties++
-            updateScore()
-            gameOver = true
-        } else {
-            currentPlayer = if (currentPlayer == "X") "O" else "X"
-            val playerName =
-                if (currentPlayer == "X") etPlayerX.text.toString().ifEmpty { "X" } else etPlayerO.text.toString().ifEmpty { "O" }
-            tvStatus.text = "Turno de $playerName"
-            tvStatus.setTextColor(Color.BLACK)
-            tvStatus.textSize = 20f
+            tvStatus.text = getString(R.string.draw)  // si tienes @string/draw
+            return
         }
+
+        // cambiar jugador
+        currentPlayer = if (currentPlayer == "X") "O" else "X"
+        updateStatusView()
     }
 
-    private fun cpuMove() {
-        val move = findBestMove()
-        if (move != -1) makeMove(move)
+    // Aplicar nombres desde los EditText a las TextViews de la UI
+    private fun applyPlayerNames() {
+        val nameX = etPlayerX.text.toString().trim().ifEmpty { getString(R.string.player_x) }
+        val nameO = etPlayerO.text.toString().trim().ifEmpty { getString(R.string.player_o) }
+        tvPlayerXName.text = nameX
+        tvPlayerOName.text = nameO
+        updateScoreViews()
     }
 
-    // IA básica pero más inteligente: ganar o bloquear
-    private fun findBestMove(): Int {
-        // Ganar si puede
-        for (i in board.indices) {
-            if (board[i].isEmpty()) {
-                val tempBoard = board.copyOf()
-                tempBoard[i] = "O"
-                if (checkWinner(tempBoard, "O") != null) return i
-            }
-        }
-        // Bloquear al jugador
-        for (i in board.indices) {
-            if (board[i].isEmpty()) {
-                val tempBoard = board.copyOf()
-                tempBoard[i] = "X"
-                if (checkWinner(tempBoard, "X") != null) return i
-            }
-        }
-        // Si no hay movimiento crítico, elegir al azar
-        val empty = board.mapIndexed { i, s -> if (s.isEmpty()) i else null }.filterNotNull()
-        return if (empty.isNotEmpty()) empty.random() else -1
-    }
-
-    // Ahora checkWinner devuelve la línea ganadora si hay
-    private fun checkWinner(b: Array<String>, player: String): IntArray? {
-        val winPositions = arrayOf(
+    // Devuelve el array de 3 índices si hay línea ganadora, o null si no
+    private fun findWinningLine(): IntArray? {
+        val lines = arrayOf(
             intArrayOf(0, 1, 2),
             intArrayOf(3, 4, 5),
             intArrayOf(6, 7, 8),
@@ -171,28 +144,50 @@ class MainActivity : AppCompatActivity() {
             intArrayOf(0, 4, 8),
             intArrayOf(2, 4, 6)
         )
-        for (pos in winPositions) {
-            val (i1, i2, i3) = pos
-            if (b[i1] == player && b[i2] == player && b[i3] == player) return intArrayOf(i1, i2, i3)
+
+        for (line in lines) {
+            val a = line[0]
+            val b = line[1]
+            val c = line[2]
+            if (board[a].isNotEmpty()
+                && board[a] == board[b]
+                && board[a] == board[c]
+            ) {
+                return line
+            }
         }
         return null
     }
 
-    private fun resetGame() {
-        board = Array(9) { "" }
-        currentPlayer = "X"
-        gameOver = false
-        tvStatus.text = "Turno de ${etPlayerX.text.toString().ifEmpty { "X" }}"
-        tvStatus.setTextColor(Color.BLACK)
-        tvStatus.textSize = 20f
-        winLine = null
-        buttons.forEach {
-            it.text = ""
-            it.setBackgroundResource(R.drawable.cell_border)
+    // Actualizar texto de status
+    private fun updateStatusView() {
+        tvStatus.text = getString(R.string.turn_of, currentPlayer)
         }
+
+    // Actualizar vistas de puntaje
+    private fun updateScoreViews() {
+        tvScoreX.text = scoreX.toString()
+        tvScoreO.text = scoreO.toString()
     }
 
-    private fun updateScore() {
-        tvScore.text = "${scoreX} - ${scoreO}  (Empates: $ties)"
+    // Reinicia sólo el tablero (mantiene puntajes)
+    private fun resetBoard() {
+        for (i in board.indices) {
+            board[i] = ""
+            buttons[i].text = ""
+            // restaurar color por defecto (negro)
+            buttons[i].setTextColor(ContextCompat.getColor(this, android.R.color.black))
+        }
+        gameOver = false
+        currentPlayer = "X"
+        updateStatusView()
+    }
+
+    // Reinicia juego completo (puntajes incluidos)
+    private fun resetGameFull() {
+        resetBoard()
+        scoreX = 0
+        scoreO = 0
+        updateScoreViews()
     }
 }

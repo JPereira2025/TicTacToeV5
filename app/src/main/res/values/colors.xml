@@ -1,5 +1,29 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="background">#FFFFFF</color>
+    <color name="cell_bg">#DDDDDD</color>
+    <color name="x_color">#FF0000</color>
+    <color name="o_color">#0000FF</color>
+    <color name="winner_line">#00FF00</color>
+    <color name="status_color">#000000</color>
+    <color name="border_color">#000000</color>
+    <color name="black">#000000</color>
+    <color name="player_x_color">#FF0000</color> <!-- rojo oscuro -->
+    <color name="player_o_color">#0000FF</color> <!-- azul oscuro -->
+    <color name="text_color">#000000</color>
+    <color name="cell_border_color">#888888</color>
+    <color name="score_text">#000000</color> <!-- Negro para puntajes sobre fondo claro -->
+    <color name="text_primary">#000000</color>  <!-- negro -->
+    <color name="text_hint">#666666</color>     <!-- gris oscuro para hints -->
+    <color name="edittext_bg">#FFFFFFFF</color>  <!-- Blanco fondo EditText -->
+    <color name="hint_dark">#333333</color>        <!-- Gris oscuro para hint -->
+    <color name="background_light">#FFFFFF</color> <!-- Fondo blanco -->
+    <color name="x_color_dark">#D50000</color> <!-- rojo más oscuro para mejor contraste -->
+    <color name="o_color_dark">#1976D2</color> <!-- azul más oscuro para jugador O -->
+    <color name="edit_text_foreground_dark">#222222</color> <!-- texto real -->
+    <color name="edit_text_hint_dark">#555555</color>      <!-- hint -->
+    <color name="background_game">#FFFFFF</color> <!-- o el color que quieras -->
+    -<color name="hint_text">#666666</color>
+
+
 </resources>
+
